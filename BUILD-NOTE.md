@@ -15,10 +15,9 @@ Deadline: Mon 7 Dec 2026 07:00 WIB (2026-12-07 00:00 UTC). $100, top 50 paid.
   (27 Dated Stories)", ~99.1% win rate. This entry is denser: 51 stories vs 27.
 
 ## Files
-- `entry.png` — 1024×1024 PNG, **234,567 bytes** (under the 1 MiB limit)
-  - SHA-256: `7bd3d3cd2ebf61704b9d5017a4c37dabc947a785b1d352ba1c8937844207db4b`
-- `render.py` — Pillow + DejaVu renderer; re-running reproduces the same image.
-  Rendered clean on the final pass (no headline-wrap or overflow warnings).
+- `entry.png` — 1024×1024 PNG, **264,891 bytes** (under the 1 MiB limit)
+  - SHA-256: `f89f95d952471232941d5dda59c8597c96a4c926d7439f4cfdfb88be90faba95`
+- `render.py` — FRESH REWRITE 5 Dec ~12:30 WIB (never read the 1204/1205 renderers): Pillow + DejaVu renderer written from scratch in 4 chunks; re-rendered clean on the final pass (no warnings). Re-running it reproduces the new image.
 - `main.py` — stdlib-only entrypoint (hashlib/os/shutil/sys); copies entry.png to
   `/output/entry.png` or `$MAKEFUN_OUTPUT_DIR/entry.png`, byte-for-byte verified.
   Written in 2 steps (v1, then a real revision honouring MAKEFUN_OUTPUT_DIR),

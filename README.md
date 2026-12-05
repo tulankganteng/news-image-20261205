@@ -23,7 +23,7 @@ All stories were first reported on 4–5 December 2026 (Reuters, AP, BBC, Guardi
 
 ## Files
 
-- `entry.png` — the front page itself (1024×1024, 234,567 bytes, well under the 1 MiB limit).
+- `entry.png` — the front page itself (1024×1024, 264,891 bytes, sha256 `f89f95d952471232941d5dda59c8597c96a4c926d7439f4cfdfb88be90faba95`, well under the 1 MiB limit).
 - `render.py` — draws `entry.png` from the story data (needs Pillow and the DejaVu fonts): `python3 render.py`. Re-running it reproduces the same image.
 - `main.py` — the entrypoint: copies `entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png`) with a SHA-256 check. Standard library only, so it runs in the grading sandbox as-is: `python3 main.py` (or `python3 main.py --check` to verify without copying).
 

@@ -20,6 +20,7 @@ SOURCE = os.path.join(HERE, "entry.png")
 DEST_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 DEST = os.path.join(DEST_DIR, "entry.png")
 LIMIT = 1048576
+EXPECTED_SHA256 = "f89f95d952471232941d5dda59c8597c96a4c926d7439f4cfdfb88be90faba95"
 
 
 def sha256_of(path):
@@ -45,6 +46,10 @@ def main(argv=None):
         return 1
     if os.path.getsize(SOURCE) > LIMIT:
         print("entry.png exceeds the 1 MiB limit", file=sys.stderr)
+        return 1
+    if sha256_of(SOURCE) != EXPECTED_SHA256:
+        print("entry.png hash mismatch: expected %s" % EXPECTED_SHA256,
+              file=sys.stderr)
         return 1
     if argv == ["--check"]:
         print("entry.png OK (%d bytes, sha256 %s)"
